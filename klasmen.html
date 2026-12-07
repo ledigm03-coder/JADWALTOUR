@@ -1,0 +1,301 @@
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klasemen | MLBB GROUP D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar-menu">
+    <div class="menu-brand">MLBB GROUP D</div>
+    <a href="index.html" class="menu-item">1. BERANDA</a>
+    <a href="tim.html" class="menu-item">2. DAFTAR TIM</a>
+    <a href="jadwal.html" class="menu-item">3. JADWAL MATCH</a>
+    <a href="klasmen.html" class="menu-item active">4. KLASMEN</a>
+    <a href="prizepool.html" class="menu-item">5. PRIZEPOOL</a>
+    <a href="rules.html" class="menu-item">6. RULES TURNAMEN</a>
+	<a href="jadwal8besar.html" class="menu-item">7.JADWAL 8 BESAR</a>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <div class="page-header">
+      <div class="page-title">SEASON 1 TOURNAMENT MLBB GROUP D</div>
+      <div class="live-badge">● LIVE</div>
+    </div>
+
+    <!-- BANNER -->
+    <div class="banner-wrapper">
+      <img src="https://i.ibb.co.com/mFHbM2zP/image.png" alt="MLBB Tournament Banner">
+    </div>
+
+    <!-- MARQUEE -->
+    <div class="marquee-bar">
+      <div class="marquee-track">
+       NOTE : TOURNAMENT INI DIBUAT UNTUK MEMPERERAT KEKELUARGAAN GROUP D. HAVE FUN TEMAN-TEMAN! TOXIC NO NO YA ✨
+      </div>
+    </div>
+
+    <!-- INTRO -->
+    <div class="standings-intro">
+      <h2>KLASEMEN TURNAMEN</h2>
+      <p>Pilih grup untuk melihat klasemen tim.</p>
+    </div>
+
+    <!-- GROUP BUTTON -->
+    <div class="group-selector">
+      <button class="group-btn active" id="groupAButton" onclick="showGroup('A')">
+        <span class="group-name">GROUP A</span>
+        <span class="group-info">Lihat Klasemen</span>
+      </button>
+
+      <button class="group-btn" id="groupBButton" onclick="showGroup('B')">
+        <span class="group-name">GROUP B</span>
+        <span class="group-info">Lihat Klasemen</span>
+      </button>
+    </div>
+
+    <!-- CURRENT GROUP -->
+    <div class="current-group">
+      <h3 id="currentGroupTitle">KLASEMEN GROUP A</h3>
+      <span id="teamCount">4 Teams</span>
+    </div>
+
+    <!-- STANDINGS TABLE -->
+    <div class="table-wrapper">
+      <table class="standings-table">
+        <thead>
+          <tr>
+            <th>POS</th>
+            <th>TEAM</th>
+            <th>MP</th>
+            <th>W</th>
+            <th>L</th>
+            <th>GAME W/L</th>
+            <th>PTS</th>
+            <th>STATUS</th>
+          </tr>
+        </thead>
+        <tbody id="standingsBody"></tbody>
+      </table>
+    </div>
+
+    <!-- GLOBAL TOP 10 MVP -->
+    <section class="player-section">
+      <div class="player-section-title">
+        <div class="icon">🏆</div>
+        <h3>GLOBAL TOP 10 MVP (ALL GROUPS)</h3>
+      </div>
+      <div class="player-table-wrapper">
+        <table class="player-table">
+          <thead>
+            <tr>
+              <th style="text-align:center;">#</th>
+              <th>PLAYER</th>
+              <th>TEAM</th>
+              <th style="text-align:center;">GROUP</th>
+              <th style="text-align:right;">TOTAL MVP</th>
+            </tr>
+          </thead>
+          <tbody id="globalMvpBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- GLOBAL TOP 10 SAVAGE -->
+    <section class="player-section">
+      <div class="player-section-title">
+        <div class="icon">⚡</div>
+        <h3>GLOBAL TOP 10 SAVAGE (ALL GROUPS)</h3>
+      </div>
+      <div class="player-table-wrapper">
+        <table class="player-table">
+          <thead>
+            <tr>
+              <th style="text-align:center;">#</th>
+              <th>PLAYER</th>
+              <th>TEAM</th>
+              <th style="text-align:center;">GROUP</th>
+              <th style="text-align:right;">TOTAL SAVAGE</th>
+            </tr>
+          </thead>
+          <tbody id="globalSavageBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- INFO -->
+    <div class="standings-info">
+      <div class="info-box">
+        <h4>SISTEM POINT</h4>
+        <p>
+          Menang mendapatkan 3 poin.
+          Kalah mendapatkan 0 poin.
+        </p>
+      </div>
+
+      <div class="info-box">
+        <h4>KETERANGAN</h4>
+        <p>
+          MP = Match Played &nbsp;•&nbsp;
+          W = Win &nbsp;•&nbsp;
+          L = Loss &nbsp;•&nbsp;
+          PTS = Points
+        </p>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  /* GROUP A DATA */
+  const groupA = {
+    teams: [
+	  { team: "OPUNG SQUAD ", mp: 4, w: 4, l: 0, gw: 4, gl: 0, points: 12, status: "progress" },
+	  { team: "NAKAMA X", mp: 4, w: 3, l: 1, gw: 3, gl: 1, points: 9, status: "progress" },
+	  { team: "SENGGOL KAMI BANG", mp: 4, w: 2, l: 2, gw: 2, gl: 2, points: 6, status: "progress" },
+	  { team: "BAND LYLIA MAGE", mp: 4, w: 1, l: 3, gw: 1, gl: 3, points: 3, status: "progress" },
+	  { team: "GACOR ! hiks", mp: 4, w: 0, l: 4, gw: 0, gl: 4, points: 0, status: "progress" }
+    ],
+    mvp: [
+      { name: "GEO", team: "NAKAMA X", group: "A", value: 3 },
+      { name: "RICHARD", team: "SENGGOL KAMI BANG", group: "A", value: 3 },
+      { name: "SANTRI", team: "BAND LYLIA MAGE", group: "A", value: 2 },
+      { name: "ADITYA", team: "NAKAMA X", group: "A", value: 2 },
+      { name: "YANTI", team: "BAND LYLIA MAGE", group: "A", value: 1 },
+	  { name: "IMANUEL", team: "OPUNG SQUAD", group: "A", value: 2 },
+      { name: "JASON", team: "NAKAMA X", group: "A", value: 3 },
+	  { name: "VINCENT", team: "OPUNG SQUAD", group: "A", value: 3 },
+	  { name: "DAVID", team: "NAKAMA X", group: "A", value: 4 },
+	  { name: "ARIE", team: "OPUNG SQUAD", group: "A", value: 4 },
+	  { name: "OKKY", team: "OPUNG SQUAD", group: "A", value: 7 },
+	  { name: "KEVIN", team: "GACOR ! hiks", group: "A", value: 1 },
+	  { name: "RIDHA", team: "SENGGOL KAMI BANG", group: "A", value: 4 },
+	  { name: "RAJA", team: "SENGGOL KAMI BANG", group: "A", value: 1 },
+	  { name: "DICKY", team: "BAND LYLIA MAGE", group: "A", value: 1 },
+	  { name: "AKSAN", team: "OPUNG SQUAD", group: "A", value: 1 },
+    ],
+    savage: [
+      { name: "RICHARD", team: "SENGGOL KAMI BANG", group: "A", value: 1 },
+	  { name: "OKKY", team: "OPUNG SQUAD", group: "A", value: 2 },
+	  { name: "AKSAN", team: "OPUNG SQUAD", group: "A", value: 1 },
+	  { name: "DAVID", team: "NAKAMA X", group: "A", value: 1 },
+    ]
+  };
+
+  /* GROUP B DATA */
+  const groupB = {
+    teams: [
+	  { team: "JEDAG JEDUG", mp: 4, w: 3, l: 1, gw: 3, gl: 1, points: 9, status: "progress" },
+	  { team: "WR5TF", mp: 4, w: 3, l: 1, gw: 3, gl: 1, points: 9, status: "progress" },
+	  { team: "BANTAI KAMI BANG", mp: 4, w: 2, l: 2, gw: 2, gl: 2, points: 6, status: "progress" },
+	  { team: "MPO x PAY", mp: 5, w: 2, l: 4, gw: 2, gl: 3, points: 5, status: "progress" },
+	  { team: "LABA LABA MERAH", mp: 5, w: 1, l: 4, gw: 1, gl: 4, points: 3, status: "progress" }    
+    ],
+    mvp: [
+      { name: "INA", team: "MPO x PAY", group: "B", value: 2 },
+      { name: "NOFENDRI", team: "BANTAI KAMI BANG", group: "B", value: 2 },
+      { name: "KADAFI", team: "BANTAI KAMI BANG", group: "B", value: 1 },
+      { name: "BAYU", team: "WR5TF", group: "B", value: 9 },
+      { name: "ARYA", team: "JEDAG JEDUG", group: "B", value: 2 },
+	  { name: "IBRAHIM", team: "JEDAG JEDUG", group: "B", value: 7 },
+	  { name: "BENNY", team: "JEDAG JEDUG", group: "B", value: 2 },
+	  { name: "JIMMY", team: "JEDAG JEDUG", group: "B", value: 1 },
+	  { name: "PAK ALI", team: "LABA LABA MERAH", group: "B", value: 1 },
+	  { name: "M DWI", team: "LABA LABA MERAH", group: "B", value: 1 },
+	  { name: "ROBERT", team: "WR5TF", group: "B", value: 1 },
+	  { name: "SAKUL", team: "MPO x PAY", group: "B", value: 3 },
+	  { name: "JHANSENT", team: "JEDAG JEDUG", group: "B", value: 1 },
+	  { name: "STEVEN", team: "JEDAG JEDUG", group: "B", value: 1 },
+    ],
+    savage: [
+      { name: "SAKUL", team: "MPO x PAY", group: "B", value: 1 }
+    ]
+  };
+
+  function sortTeams(data) {
+    return [...data].sort((a, b) => {
+      if (b.points !== a.points) return b.points - a.points;
+      if (b.w !== a.w) return b.w - a.w;
+      return (b.gw - b.gl) - (a.gw - a.gl);
+    });
+  }
+
+  /* REUSABLE FUNCTION UNTUK RENDER TABEL TOP 10 PLAYER (MVP / SAVAGE) */
+  function renderGlobalPlayerStats(dataKey, containerId) {
+    const combinedData = [...groupA[dataKey], ...groupB[dataKey]];
+    combinedData.sort((a, b) => b.value - a.value);
+    const top10 = combinedData.slice(0, 10);
+
+    const tbody = document.getElementById(containerId);
+    tbody.innerHTML = "";
+
+    top10.forEach((player, index) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td class="rank">${index === 0 ? "👑" : index + 1}</td>
+        <td class="p-name">${player.name}</td>
+        <td class="p-team">${player.team}</td>
+        <td class="p-group">GROUP ${player.group}</td>
+        <td class="p-stat">${player.value}</td>
+      `;
+      tbody.appendChild(row);
+    });
+  }
+
+  function showGroup(group) {
+    const data = group === "A" ? groupA : groupB;
+
+    document.getElementById("groupAButton").classList.remove("active");
+    document.getElementById("groupBButton").classList.remove("active");
+    document.getElementById(group === "A" ? "groupAButton" : "groupBButton").classList.add("active");
+
+    document.getElementById("currentGroupTitle").textContent = "KLASEMEN GROUP " + group;
+    document.getElementById("teamCount").textContent = data.teams.length + " Teams";
+
+    const sortedTeams = sortTeams(data.teams);
+    const body = document.getElementById("standingsBody");
+    body.innerHTML = "";
+
+    sortedTeams.forEach((team, index) => {
+      let statusText = "BERJALAN";
+      let statusClass = "status-progress";
+
+      if (team.status === "qualified") {
+        statusText = "LOLOS";
+        statusClass = "status-qualified";
+      } else if (team.status === "eliminated") {
+        statusText = "ELIMINASI";
+        statusClass = "status-eliminated";
+      }
+
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td class="position">${index + 1}</td>
+        <td class="team-name">${team.team}</td>
+        <td>${team.mp}</td>
+        <td>${team.w}</td>
+        <td>${team.l}</td>
+        <td>${team.gw} - ${team.gl}</td>
+        <td class="points">${team.points}</td>
+        <td><span class="status ${statusClass}">${statusText}</span></td>
+      `;
+      body.appendChild(row);
+    });
+  }
+
+  /* INITIAL LOAD */
+  showGroup("A");
+  renderGlobalPlayerStats("mvp", "globalMvpBody");
+  renderGlobalPlayerStats("savage", "globalSavageBody");
+</script>
+
+</body>
+</html>
